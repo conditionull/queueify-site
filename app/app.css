@@ -910,3 +910,69 @@ button:hover .iconify.i-lucide\:arrow-up-right {
 .dg-title { font-size: 14px; font-weight: 700; letter-spacing: -0.01em; }
 .dg-artist { fill: #fff; fill-opacity: 0.6; font-size: 10px; font-weight: 500; }
 .dg-dot { fill: #3f3f46; }
+
+/* One recap slide on the home page, shaped like the phone story it is. */
+.qf-recap-teaser {
+  display: flex;
+  justify-content: center;
+}
+.qf-recap-teaser img {
+  width: min(320px, 80vw);
+  border-radius: 28px;
+  box-shadow: 0 30px 80px rgb(0 0 0 / .45);
+}
+
+/* The premade themes page: a grid of pictures, sized to the group's shape. */
+.qf-premades {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+}
+.qf-premades-panel {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+}
+.qf-premades-portrait {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
+}
+.qf-premade {
+  margin: 0;
+}
+.qf-premade-stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 0.75rem;
+  background: var(--ui-bg-elevated);
+  border: 1px solid var(--ui-border);
+}
+.qf-premades-portrait .qf-premade-stage {
+  aspect-ratio: 3 / 4;
+}
+/* Laid over the stage, so every tile in a row is the same size whatever the
+   theme's shape. */
+.qf-premade-stage img {
+  position: absolute;
+  inset: 1rem;
+  width: calc(100% - 2rem);
+  height: calc(100% - 2rem);
+  margin: 0;
+  object-fit: contain;
+}
+.qf-premade figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ui-text-highlighted);
+}
+
+/* Two recap slides side by side on the stats page. */
+.qf-recap-pair {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.qf-recap-pair img {
+  width: min(260px, 100%);
+  margin: 0;
+  border-radius: 1rem;
+}
+

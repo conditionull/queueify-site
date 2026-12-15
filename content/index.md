@@ -75,7 +75,7 @@ features:
     description: They type !q with a Spotify link, or redeem the channel point reward.
     icon: i-lucide-message-square
   - title: queueify checks it
-    description: Cooldown, length, repeats, the deny list and the explicit filter, then a reply in chat either way.
+    description: Cooldown, length, repeats, the deny list, the explicit filter, and subs only, then a reply in chat either way.
     icon: i-lucide-list-checks
   - title: It plays, and the overlay shows it
     description: The song joins your Spotify queue, and when it comes up the OBS overlay changes over to it.
@@ -94,12 +94,12 @@ description: What queueify handles once it is running.
   :::feature-grid
     ::::feature-card{icon="i-lucide-list-music" label="Requests" art="requests" title="Chat and channel points" to="/commands/chat-commands"}
     `!q <spotify link>` for everyone, or a channel point reward on Affiliate and Partner
-    channels. Cooldowns, repeat blocking, a maximum length, and an explicit filter decide what
-    gets through.
+    channels. Cooldowns, repeat blocking, a maximum length, an explicit filter, and subs only
+    decide what gets through.
     ::::
 
     ::::feature-card{icon="i-lucide-palette" label="Themes" art="themes" title="A visual theme editor" to="/themes/theme-editor"}
-    Start from one of 18 premade themes, or a blank canvas. Drag every part where you want it,
+    Start from one of 19 premade themes, or a blank canvas. Drag every part where you want it,
     stack them in any order, and add cards, labels, icons, and an Up next row. Saved as a real
     theme.
     ::::
@@ -115,8 +115,8 @@ description: What queueify handles once it is running.
     ::::
 
     ::::feature-card{icon="i-lucide-bar-chart-3" label="Stats" art="stats" title="Every request, counted" to="/dashboard/stats"}
-    Top requesters, songs, and artists, why requests were rejected, listening twins, and a row
-    per stream. The record stays on your machine.
+    Top requesters, songs, and artists, why requests were rejected, and a row per stream, with a
+    recap at the end of every month and year. The record stays on your machine.
     ::::
 
     ::::feature-card{icon="i-lucide-refresh-cw" label="Live reload" art="reload" title="No restarts" to="/reference/files-and-data"}
@@ -142,6 +142,23 @@ links:
 
 ::editor-specs
 ::
+::
+
+::u-page-section
+---
+class: qf-band
+orientation: horizontal
+title: A recap of your year, and every month
+description: queueify keeps track of what chat queued, and turns it into a set of story slides at the end of each month and year. There's one for the channel, and one for every viewer who requested. Save any slide as a picture to post.
+links:
+  - label: How recaps work
+    to: /dashboard/stats#recaps
+    color: neutral
+    trailingIcon: i-lucide-arrow-right
+---
+  :::div{.qf-recap-teaser}
+  ![The first slide of a yearly recap: a record with one ring for each stream](/img/recap-cover.jpg)
+  :::
 ::
 
 ::u-page-section
