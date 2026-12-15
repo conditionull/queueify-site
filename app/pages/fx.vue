@@ -29,6 +29,12 @@ useSeoMeta({
 useHead({
   script: [{ src: '/fx/effects.js', defer: true }],
   meta: [{ name: 'theme-color', content: '#0b0d10' }],
+  // The recaps' face, so the page a viewer lands on looks like the rest of Queueify.
+  link: [
+    { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
+    { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
+    { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap' },
+  ],
 })
 
 // Every effect, in the order of EFFECTS in the bot's services/perks.js. That
@@ -214,10 +220,90 @@ onMounted(() => {
 
 <template>
   <div class="fx">
+    <!-- Soft shapes behind everything, like the recaps' blurred ring: a speaker
+         up top, a note lower down. Still, so they cost nothing on a phone. -->
+    <svg
+      class="fx-glow fx-glow-speaker"
+      viewBox="0 0 30 24"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient
+          id="fx-glow-a"
+          x1="0"
+          y1="0"
+          x2="1"
+          y2="1"
+        >
+          <stop
+            offset="0"
+            stop-color="#22d3ee"
+          />
+          <stop
+            offset="1"
+            stop-color="#a855f7"
+          />
+        </linearGradient>
+      </defs>
+      <path
+        d="M2 9v6h4.5L12 20V4L6.5 9z"
+        fill="url(#fx-glow-a)"
+      />
+      <g
+        fill="none"
+        stroke="url(#fx-glow-a)"
+        stroke-width="2.2"
+        stroke-linecap="round"
+      >
+        <path d="M15.5 9a4.2 4.2 0 0 1 0 6" />
+        <path d="M18.8 6a8.4 8.4 0 0 1 0 12" />
+        <path d="M22.1 3a12.6 12.6 0 0 1 0 18" />
+      </g>
+    </svg>
+    <svg
+      class="fx-glow fx-glow-note"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient
+          id="fx-glow-b"
+          x1="0"
+          y1="0"
+          x2="1"
+          y2="1"
+        >
+          <stop
+            offset="0"
+            stop-color="#1db954"
+          />
+          <stop
+            offset="1"
+            stop-color="#22d3ee"
+          />
+        </linearGradient>
+      </defs>
+      <path
+        d="M9 17.5V5.2l11-2.2v12"
+        fill="none"
+        stroke="url(#fx-glow-b)"
+        stroke-width="2.2"
+        stroke-linejoin="round"
+      />
+      <circle
+        cx="6"
+        cy="17.5"
+        r="3.2"
+        fill="url(#fx-glow-b)"
+      />
+      <circle
+        cx="17"
+        cy="15"
+        r="3.2"
+        fill="url(#fx-glow-b)"
+      />
+    </svg>
     <header class="fx-head">
-      <p class="fx-eyebrow">
-        Song effects
-      </p>
       <h1>Pick how your song starts</h1>
       <p class="fx-lede">
         Subs get an effect when their requested song comes on stream. Tap one to watch it.
@@ -393,19 +479,36 @@ onMounted(() => {
   --text: #f3f4f6;
   --muted: #9ca3af;
   --green: #1db954;
+  --display: "Bricolage Grotesque", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
   min-height: 100dvh;
   box-sizing: border-box;
   padding: max(24px, env(safe-area-inset-top)) 16px 132px;
   background:
     radial-gradient(90% 50% at 50% -5%, rgba(29, 169, 198, .18), transparent 60%),
+    radial-gradient(70% 40% at 100% 30%, rgba(168, 85, 247, .08), transparent 70%),
     var(--bg);
   color: var(--text);
   font-family: var(--font-sans, system-ui, sans-serif);
 }
+.fx { position: relative; overflow-x: clip; isolation: isolate; }
 .fx > * { max-width: 640px; margin-inline: auto; }
 
-.fx-eyebrow { margin: 0 0 6px; color: var(--green); font-size: 13px; font-weight: 600; }
-.fx-head h1 { margin: 0; font-size: clamp(26px, 7vw, 36px); line-height: 1.1; font-weight: 650; letter-spacing: -.02em; }
+/* Blurred enough to read as light, not so much that the shape is lost. */
+.fx-glow {
+  position: absolute; z-index: -1; pointer-events: none; max-width: none;
+  filter: blur(14px); opacity: .32;
+}
+.fx-glow-speaker { top: -30px; right: max(-90px, calc(50% - 560px)); width: min(520px, 110vw); transform: rotate(-8deg); }
+.fx-glow-note { top: 760px; left: max(-80px, calc(50% - 600px)); width: min(380px, 80vw); opacity: .22; transform: rotate(12deg); }
+@media (max-width: 700px) {
+  .fx-glow-speaker { top: 40px; right: -70px; width: 330px; opacity: .34; }
+  .fx-glow-note { top: 900px; left: -110px; width: 300px; }
+}
+
+.fx-head h1 {
+  margin: 0; font-family: var(--display); font-size: clamp(32px, 9vw, 46px); line-height: 1.02; font-weight: 750;
+  font-variation-settings: "wdth" 84; letter-spacing: -.02em;
+}
 .fx-lede { margin: 10px 0 0; color: var(--muted); font-size: 15.5px; line-height: 1.5; }
 
 /* The sample widget: a real one's parts, so the effects that move them have
@@ -434,15 +537,21 @@ onMounted(() => {
 .fx-bar i { display: block; width: 44%; height: 100%; border-radius: inherit; background: #1da9c6; }
 .fx-times { grid-column: 2; grid-row: 5; align-self: start; display: flex; justify-content: space-between; margin-top: 4px; font-size: 11px; color: rgba(255, 255, 255, .55); font-variant-numeric: tabular-nums; }
 
-.fx-now { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; font-size: 14px; font-weight: 600; }
+.fx-now {
+  display: flex; align-items: center; justify-content: space-between; margin-top: 14px;
+  font-family: var(--display); font-size: 26px; line-height: 1.1; font-weight: 700; font-variation-settings: "wdth" 84;
+}
 .fx-replay {
   padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--card);
-  color: var(--muted); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer;
+  color: var(--muted); font: 500 13px/1.3 var(--font-sans, system-ui, sans-serif); font-variation-settings: normal; cursor: pointer;
 }
 .fx-replay:hover { color: var(--text); }
 
 .fx-section { margin-top: 22px; }
-.fx-section h2 { margin: 0 0 10px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.fx-section h2 {
+  margin: 0 0 10px; font-family: var(--display); font-size: 18px; font-weight: 650; font-variation-settings: "wdth" 90;
+  color: var(--text);
+}
 
 /* Wraps onto more lines rather than running off the side of a phone. */
 .fx-swatches { display: flex; flex-wrap: wrap; gap: 8px; }
