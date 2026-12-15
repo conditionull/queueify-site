@@ -7,6 +7,23 @@ export default defineNuxtConfig({
     name: 'queueify',
   },
 
+  // The hero headline's and wordmark's font, the one the queueify dashboard uses. Loaded
+  // as Google serves it, with its width axis, which @nuxt/fonts would not ask
+  // for - so that module is told to leave this family alone.
+  app: {
+    head: {
+      link: [
+        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
+        { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
+        { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap' },
+      ],
+    },
+  },
+
+  fonts: {
+    families: [{ name: 'Bricolage Grotesque', provider: 'none' }],
+  },
+
   docus: {
     assistant: {
       enabled: false,

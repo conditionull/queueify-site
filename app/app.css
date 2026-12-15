@@ -7,52 +7,29 @@
 :root {
   --queueify-green: #1db954;
   --queueify-green-hover: #1ed760;
-  --queueify-wordmark-end: #18181b;
 }
 
-.dark {
-  --queueify-wordmark-end: #ffffff;
-}
-
-/* The hero headline: green fading into the page's text colour, white in dark
-   mode and near-black in light mode so it stays legible. As an inline-block the
-   gradient spans the whole wrapped headline instead of restarting per line, and
-   the bottom padding keeps the descender of the "y" inside the painted box. */
+/* The hero headline, in the queueify dashboard's display font and the page's
+   own text colour: white in dark mode, near-black in light mode. */
 .qf-headline {
-  display: inline-block;
-  padding-bottom: 0.1em;
-  margin-bottom: -0.1em;
-  background-image: linear-gradient(
-    100deg,
-    var(--queueify-green) 0%,
-    var(--queueify-green-hover) 30%,
-    var(--queueify-wordmark-end) 95%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  font-family: "Bricolage Grotesque", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  font-weight: 750;
+  font-variation-settings: "wdth" 86;
+  letter-spacing: -0.02em;
+  color: var(--ui-text-highlighted);
 }
 
 /* The header's wordmark (AppHeaderLogo), drawn as text so it stays sharp on
-   every screen: the same green-to-page-colour gradient as the hero headline,
-   at the weight and tracking the SVG logo used */
+   every screen, in the same font and colour as the hero headline */
 .qf-wordmark {
   display: inline-block;
-  padding-bottom: 0.12em;
-  margin-bottom: -0.12em;
-  font-size: 1.375rem;
-  font-weight: 700;
+  font-family: "Bricolage Grotesque", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 750;
+  font-variation-settings: "wdth" 86;
   line-height: 1;
-  letter-spacing: -0.04em;
-  background-image: linear-gradient(
-    100deg,
-    var(--queueify-green) 0%,
-    var(--queueify-green-hover) 34%,
-    var(--queueify-wordmark-end) 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  letter-spacing: -0.02em;
+  color: var(--ui-text-highlighted);
 }
 
 /* The one button that has to read as "Spotify". Unlayered, so it wins over the
