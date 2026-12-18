@@ -25,18 +25,7 @@ Viewers queue songs from chat or with channel points, and an OBS overlay you des
 shows what is playing. Free, MIT licensed, and it runs on your own machine.
 
 #links
-  :::u-button
-  ---
-  class: qf-cta-primary
-  color: neutral
-  size: xl
-  to: /getting-started/installation
-  trailing-icon: i-lucide-chevron-right
-  ui:
-    trailingIcon: size-5
-  variant: outline
-  ---
-  Get started
+  :::download-button
   :::
 
   :::u-button
@@ -180,7 +169,7 @@ class: qf-band qf-band-bare qf-band-end
   left-title: Free and open source
   left-description: MIT licensed, with no paid tier and nothing gated. If it saved you some hassle you can buy me a coffee <3
   right-title: Start taking requests
-  right-description: You need Node 20 or newer, OBS, and Spotify Premium. Run these four lines and the dashboard walks you through the rest.
+  right-description: Download it, open it, and the dashboard walks you through the rest. You need OBS and Spotify Premium. Updates are one click.
   ---
   #left
     ::::div{.qf-split-links}
@@ -207,21 +196,20 @@ class: qf-band qf-band-bare qf-band-end
     ::::
 
   #right
-  ```sh
-  git clone https://github.com/conditionull/queueify.git
-  cd queueify
-  npm install
-  npm start
-  ```
+    ::::div{.qf-split-links}
+      :::::download-button{size="lg" others}
+      :::::
 
-    ::::u-button
-    ---
-    class: btn-spotify
-    size: lg
-    to: /getting-started/installation
-    trailing-icon: i-lucide-arrow-right
-    ---
-    Read the full setup
+      :::::u-button
+      ---
+      color: neutral
+      size: lg
+      to: /getting-started/installation
+      trailing-icon: i-lucide-arrow-right
+      variant: ghost
+      ---
+      Read the full setup
+      :::::
     ::::
   :::
 ::

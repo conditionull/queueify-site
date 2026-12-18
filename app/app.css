@@ -20,7 +20,10 @@
 }
 
 /* The header's wordmark (AppHeaderLogo), drawn as text so it stays sharp on
-   every screen, in the same font and colour as the hero headline */
+   every screen, in the same font and colour as the hero headline. The logo
+   everywhere else follows this: the bot's dashboard sets .d-wordmark the same
+   way (setup/public/docus.css), and public/img/wordmark-*.svg are these
+   letters outlined, which the bot's README shows. Change one, change all. */
 .qf-wordmark {
   display: inline-block;
   font-family: "Bricolage Grotesque", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
@@ -49,13 +52,29 @@
   outline-offset: 2px;
 }
 
-/* Get started: the same button as View on GitHub beside it, with a green
-   edge in place of the grey one and a faint green glow underneath. Unlayered,
-   so the shadow wins over the ring Nuxt UI draws with its own. */
+/* The site's one primary button (Download, and its kin): solid, in the page's
+   own text colour - near-white on dark, near-black on light - beside outline
+   buttons for everything secondary. Green stays an accent, never a button
+   fill. Unlayered, so it wins over the classes Nuxt UI puts on the button. */
 .qf-cta-primary {
+  background-color: var(--ui-text-highlighted);
+  color: var(--ui-bg);
+  font-weight: 600;
   box-shadow:
-    inset 0 0 0 1px var(--queueify-green),
-    0 6px 22px -10px color-mix(in oklab, var(--queueify-green) 60%, transparent);
+    inset 0 1px 0 color-mix(in oklab, var(--ui-bg) 18%, transparent),
+    0 1px 2px color-mix(in oklab, black 30%, transparent);
+  transition: background-color 0.15s ease;
+}
+
+.qf-cta-primary:hover,
+.qf-cta-primary:focus-visible {
+  background-color: color-mix(in oklab, var(--ui-text-highlighted) 86%, var(--ui-bg));
+  color: var(--ui-bg);
+}
+
+.qf-cta-primary:focus-visible {
+  outline: 2px solid var(--ui-text-highlighted);
+  outline-offset: 2px;
 }
 
 /* Feature cards */
@@ -953,3 +972,68 @@ button:hover .iconify.i-lucide\:arrow-up-right {
   border-radius: 1rem;
 }
 
+
+/* DownloadButton: the button, with a quiet line under it when asked for */
+.qf-download {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.qf-download-others {
+  font-size: 0.875rem;
+  color: var(--ui-text-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.qf-download-others:hover {
+  color: var(--ui-text-highlighted);
+}
+
+/* Beside a DownloadButton with its line underneath, the other buttons line up
+   with the button, not with the middle of the two */
+.qf-split-links:has(.qf-download) {
+  align-items: flex-start;
+}
+
+/* The download page's warning panel (pages/download.vue), brighter on dark.
+   Here, not in the page's scoped style, because .dark is on <html>; html.dark
+   so it outranks the scoped rule, which is just as specific otherwise. */
+html.dark .qf-dl-warn {
+  --qf-amber: #fbbf24;
+}
+
+/* The header's Download link (AppHeaderCTA): solid, in the page's own text
+   color, so white on dark and near-black on light, like the main buttons on
+   the pages. Hover softens it the same way .qf-cta-primary does. */
+.qf-nav-download {
+  align-items: center;
+  gap: 0.45rem;
+  height: 2rem;
+  margin-inline: 0.375rem 0.25rem;
+  padding-inline: 0.7rem 0.8rem;
+  border-radius: 0.5rem;
+  background: var(--ui-text-highlighted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ui-bg);
+  transition: background-color 0.15s ease;
+}
+
+.qf-nav-download:hover,
+.qf-nav-download.is-here {
+  background-color: color-mix(in oklab, var(--ui-text-highlighted) 86%, var(--ui-bg));
+}
+
+.qf-nav-download:focus-visible {
+  outline: 2px solid var(--ui-text-highlighted);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qf-nav-download {
+    transition: none;
+  }
+}

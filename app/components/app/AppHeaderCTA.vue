@@ -4,11 +4,20 @@
 // until now the only route in was the landing page's buttons or the search.
 const route = useRoute()
 
-// Any page but the landing page is already in the docs
-const inDocs = computed(() => route.path !== '/')
+// Any page but the landing page and the download page is in the docs
+const inDocs = computed(() => route.path !== '/' && route.path !== '/download')
 </script>
 
 <template>
+  <!-- Solid in the text color, like the main buttons on the pages -->
+  <NuxtLink
+    to="/download"
+    class="qf-nav-download hidden sm:inline-flex"
+    :class="{ 'is-here': route.path === '/download' }"
+  >
+    <UIcon name="i-lucide-download" class="size-4" aria-hidden="true" />
+    Download
+  </NuxtLink>
   <UButton
     to="/getting-started/introduction"
     icon="i-lucide-book-open"
