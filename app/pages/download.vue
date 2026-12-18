@@ -33,6 +33,12 @@ const rows = computed(() => listed.value.flatMap(platform => [
 
 const size = (file: DownloadFile) => formatSize(known.value?.sizes?.[file.file])
 
+// Joined here, not in the template: Vue drops a space that starts a v-if
+// block, which ran the size into the sentence before it ("needed.40.2 MB.")
+const sentenceWithSize = (file: DownloadFile) =>
+  [`${file.note}.`, size(file) && `${size(file)}.`].filter(Boolean).join(' ')
+const kindAndSize = (file: DownloadFile) => [kind(file), size(file)].filter(Boolean).join(' · ')
+
 // What the file is, for its button. The platform is already the row's name.
 function kind(file: DownloadFile) {
   if (file.file.endsWith('.exe')) return 'Installer'
@@ -159,7 +165,7 @@ STEPS['mac-x64'] = STEPS['mac-arm64']
         </UButton>
         </div>
         <span class="qf-dl-note">
-          {{ mine.primary.note }}.<template v-if="size(mine.primary)"> {{ size(mine.primary) }}.</template>
+          {{ sentenceWithSize(mine.primary) }}
           <template v-if="mine.alternate"><br>The {{ kind(mine.alternate).toLowerCase() }} is {{ mine.alternate.note.replace(/^The /, 'the ').toLowerCase() }}.</template>
         </span>
       </div>
@@ -183,7 +189,7 @@ STEPS['mac-x64'] = STEPS['mac-arm64']
               <span class="qf-dl-row-note">{{ row.file.note }}</span>
             </span>
             <span class="qf-dl-row-meta">
-              {{ kind(row.file) }}<template v-if="size(row.file)"> · {{ size(row.file) }}</template>
+              {{ kindAndSize(row.file) }}
             </span>
             <span class="qf-dl-row-go" aria-hidden="true"><UIcon name="i-lucide-arrow-down" class="size-4" /></span>
           </component>
