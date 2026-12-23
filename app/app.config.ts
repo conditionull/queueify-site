@@ -82,8 +82,7 @@ export default defineAppConfig({
       }, {
         icon: 'i-lucide-scroll-text',
         label: 'Changelog',
-        to: 'https://github.com/conditionull/queueify/blob/main/CHANGELOG.md',
-        target: '_blank',
+        to: '/changelog',
       }, {
         icon: 'i-lucide-bug',
         label: 'Report an issue',

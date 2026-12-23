@@ -106,7 +106,7 @@ STEPS['mac-x64'] = STEPS['mac-arm64']
       <Transition name="qf-dl-in">
       <p v-if="known" class="qf-dl-version">
         Version {{ known.version }}<span v-if="released"> · {{ released }}</span>
-        · <a href="https://github.com/conditionull/queueify/blob/main/CHANGELOG.md" target="_blank" rel="noopener">What's new</a>
+        · <NuxtLink to="/changelog">What's new</NuxtLink>
       </p>
       </Transition>
     </header>

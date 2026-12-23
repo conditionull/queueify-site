@@ -164,7 +164,7 @@ const RULES = [
           <nav aria-label="Footer">
             <NuxtLink to="/getting-started/introduction">Docs</NuxtLink>
             <NuxtLink to="/themes/premade-themes">Themes</NuxtLink>
-            <a :href="`${GITHUB}/blob/main/CHANGELOG.md`" target="_blank" rel="noopener">What’s new</a>
+            <NuxtLink to="/changelog">What’s new</NuxtLink>
             <a :href="GITHUB" target="_blank" rel="noopener">GitHub</a>
           </nav>
         </div>
