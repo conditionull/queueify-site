@@ -14,13 +14,21 @@ export default defineAppConfig({
     // bold reads heavy and clotted, semibold stays crisp
     pageHero: { slots: { title: 'font-semibold' } },
     pageSection: { slots: { title: 'font-semibold' } },
-    pageHeader: { slots: { title: 'font-semibold' } },
+    // The qf- classes are what app.css restyles the docs by
+    pageHeader: { slots: { root: 'qf-head', title: 'font-semibold' } },
+    pageBody: { base: 'qf-body' },
+    contentSurround: { slots: { link: 'qf-next' } },
     pageCta: { slots: { title: 'font-semibold' } },
     prose: {
       h1: { slots: { base: 'font-semibold' } },
       h2: { slots: { base: 'font-semibold' } },
       h3: { slots: { base: 'font-semibold' } },
       h4: { slots: { base: 'font-semibold' } },
+      table: { slots: { root: 'qf-table' } },
+      callout: { slots: { base: 'qf-note' } },
+      field: { slots: { root: 'qf-field' } },
+      fieldGroup: { base: 'qf-fields' },
+      code: { base: 'qf-code' },
     },
   },
 

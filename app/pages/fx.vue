@@ -27,7 +27,6 @@ useSeoMeta({
 })
 
 useHead({
-  script: [{ src: '/fx/effects.js', defer: true }],
   meta: [{ name: 'theme-color', content: '#0b0d10' }],
   // The recaps' face, so the page a viewer lands on looks like the rest of Queueify.
   link: [
@@ -40,7 +39,8 @@ useHead({
 // Every effect, in the order of EFFECTS in the bot's services/perks.js. That
 // order only ever grows at the end, and `a` in a link goes along it: a bot
 // that knows 48 effects sends 48, and one added after them stays hidden from
-// its viewers. Add a new effect to the end of this, and to its group.
+// its viewers. Add a new effect to the end of this, and to its group in
+// utils/effects.ts.
 const ORDER = [
   'sparkles', 'stars', 'confetti', 'hearts', 'notes', 'fireworks', 'pixels', 'coins', 'embers', 'bubbles', 'petals',
   'scatter', 'wave', 'jelly', 'glitch', 'heartbeat', 'spotlight',
@@ -51,34 +51,6 @@ const ORDER = [
 
 // What `a` is written in: the same as CODE in services/perks.js.
 const CODE = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'
-
-// The same effects, in the same groups, as effects.js and services/perks.js.
-const GROUPS = [
-  { name: 'burst', label: 'Bursts', effects: ['sparkles', 'stars', 'confetti', 'hearts', 'notes', 'fireworks', 'pixels', 'coins', 'embers', 'bubbles', 'petals'] },
-  { name: 'widget', label: 'The widget itself', effects: ['scatter', 'wave', 'jelly', 'glitch', 'heartbeat', 'spotlight'] },
-  { name: 'light', label: 'Light shows', effects: ['comet', 'neon', 'warp', 'aurora', 'scanline', 'lightning', 'supernova', 'vortex'] },
-  { name: 'glow', label: 'Glow', effects: ['bokeh', 'glimmer', 'fairy', 'mist', 'shine', 'flare', 'halo', 'glitter', 'wisps', 'love', 'starfall', 'fountain', 'bloom'] },
-  { name: 'magic', label: 'Magic', effects: ['ripple', 'rune', 'blaze', 'meteors', 'swirl', 'portal', 'poof', 'crackle', 'slash', 'impact'] },
-]
-const LABELS: Record<string, string> = {
-  sparkles: 'Sparkles', stars: 'Stars', confetti: 'Confetti', hearts: 'Hearts', notes: 'Notes', fireworks: 'Fireworks',
-  pixels: 'Pixels', coins: 'Coins', embers: 'Embers', bubbles: 'Bubbles', petals: 'Petals', scatter: 'Scatter', wave: 'Wave',
-  jelly: 'Jelly', glitch: 'Glitch', heartbeat: 'Heartbeat', spotlight: 'Spotlight', comet: 'Comet', neon: 'Neon trace',
-  warp: 'Warp', aurora: 'Aurora', scanline: 'Scanline', lightning: 'Lightning', supernova: 'Supernova', vortex: 'Vortex',
-  bokeh: 'Bokeh', glimmer: 'Glimmer', fairy: 'Fairy dust', mist: 'Mist', shine: 'Shine', flare: 'Lens flare', halo: 'Halo', glitter: 'Glitter', wisps: 'Wisps', love: 'Love', starfall: 'Starfall', fountain: 'Fountain', bloom: 'Bloom', ripple: 'Ripple', rune: 'Rune', blaze: 'Blaze', meteors: 'Meteors', swirl: 'Swirl', portal: 'Portal', poof: 'Poof', crackle: 'Crackle', slash: 'Slash', impact: 'Impact',
-}
-
-const PALETTES = [
-  { name: 'album', label: 'Album', swatch: 'conic-gradient(from 200deg, #1da9c6, #98e6fa, #345555, #1da9c6)' },
-  { name: 'rainbow', label: 'Rainbow', swatch: 'conic-gradient(#ff4d4d, #ffd43b, #51cf66, #339af0, #cc5de8, #ff4d4d)' },
-  { name: 'gold', label: 'Gold', swatch: 'linear-gradient(135deg, #fff3c4, #ffd24a, #f0a000)' },
-  { name: 'silver', label: 'Silver', swatch: 'linear-gradient(135deg, #ffffff, #dfe6f2, #9fb0c8)' },
-  { name: 'ice', label: 'Ice', swatch: 'linear-gradient(135deg, #e6fcff, #7fe7ff, #3a9dff)' },
-  { name: 'fire', label: 'Fire', swatch: 'linear-gradient(135deg, #fff2a8, #ffa200, #ff4a1c)' },
-  { name: 'candy', label: 'Candy', swatch: 'linear-gradient(135deg, #ffd1ec, #ff7ac6, #a98bff)' },
-  { name: 'neon', label: 'Neon', swatch: 'linear-gradient(135deg, #2dff9a, #00d9ff, #ff3df2)' },
-  { name: 'sunset', label: 'Sunset', swatch: 'linear-gradient(135deg, #ffe29a, #ff8a5c, #ff4f8b)' },
-]
 
 // The song on the sample widget, with the colors the widget takes from its cover.
 const SONG = {
@@ -121,11 +93,11 @@ const fromBot = ['a', 'allow', 't2', 't3'].some(key => key in route.query)
 
 const groups = computed(() => {
   const open = Object.keys(needs.value)
-  if (!open.length) return fromBot ? [] : GROUPS
-  const shown = GROUPS
+  if (!open.length) return fromBot ? [] : FX_GROUPS
+  const shown = FX_GROUPS
     .map(group => ({ ...group, effects: open.length ? group.effects.filter(name => open.includes(name)) : group.effects }))
     .filter(group => group.effects.length)
-  return shown.length ? shown : GROUPS
+  return shown.length ? shown : FX_GROUPS
 })
 
 const tierOf = (name: string) => needs.value[name] || 1
@@ -145,15 +117,8 @@ const commandText = computed(() => {
     : `!${command.value} ${selected.value} ${palette.value}`
 })
 
-function whenLoaded(): Promise<any> {
-  return new Promise((resolve) => {
-    const check = () => ((window as any).QueueifyFx ? resolve((window as any).QueueifyFx) : setTimeout(check, 50))
-    check()
-  })
-}
-
 async function play() {
-  const fx = await whenLoaded()
+  const fx = await fxLoaded()
   if (!stage.value || !widget.value || !selected.value) return
   fx.stop()
   fx.play(selected.value, {
@@ -350,7 +315,7 @@ onMounted(() => {
       v-if="groups.length"
       class="fx-now"
     >
-      <span>{{ selected ? LABELS[selected] : '' }}</span>
+      <span>{{ selected ? FX_LABELS[selected] : '' }}</span>
       <button
         type="button"
         class="fx-replay"
@@ -368,7 +333,7 @@ onMounted(() => {
       <h2>Colors</h2>
       <div class="fx-swatches">
         <button
-          v-for="choice in PALETTES"
+          v-for="choice in FX_PALETTES"
           :key="choice.name"
           type="button"
           class="fx-swatch"
@@ -402,7 +367,7 @@ onMounted(() => {
           :aria-pressed="selected === name"
           @click="choose(name)"
         >
-          <span class="fx-name">{{ LABELS[name] }}</span>
+          <span class="fx-name">{{ FX_LABELS[name] }}</span>
           <span
             v-if="tierOf(name) > 1"
             class="fx-tier"

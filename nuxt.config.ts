@@ -21,7 +21,17 @@ export default defineNuxtConfig({
   },
 
   fonts: {
-    families: [{ name: 'Bricolage Grotesque', provider: 'none' }],
+    families: [
+      { name: 'Bricolage Grotesque', provider: 'none' },
+      // The home page's face, and the ones its playground tries on. Named here
+      // because the page sets them from a variable, where the module cannot
+      // see them. The browser only fetches one when a page uses it.
+      { name: 'Familjen Grotesk', weights: ['400 700'], styles: ['normal'], global: true },
+      { name: 'Pixelify Sans', weights: [600], styles: ['normal'], global: true },
+      { name: 'Fraunces', weights: [600], styles: ['normal'], global: true },
+      { name: 'Caveat', weights: [700], styles: ['normal'], global: true },
+      { name: 'Rajdhani', weights: [700], styles: ['normal'], global: true },
+    ],
   },
 
   docus: {

@@ -2603,6 +2603,9 @@
     const running = new Set();
     // Widgets a takeover has stepped aside, so stop() can bring them back.
     const stepped = new Set();
+    // How to end each takeover early. Its timers go too: left running, they
+    // bring the widget back a second time, in the middle of what plays next.
+    const early = new Set();
     let takeovers = 0;
 
     const STYLE_DEFAULTS = { colors: 'album', amount: 1, size: 1, speed: 1 };
@@ -2942,6 +2945,17 @@
         const doc = layer.ownerDocument;
         const target = options.target || null;
         const box = boxOn(layer, target);
+        // A panel drawn in from the widget's edge, as [top, right, bottom,
+        // left] in the widget's own pixels: the takeover covers the panel,
+        // not the clear room round it.
+        const inset = Array.isArray(options.inset) && target && target.offsetWidth ? options.inset : null;
+        if (inset) {
+            const k = box.w / target.offsetWidth;
+            box.x += inset[3] * k;
+            box.y += inset[0] * k;
+            box.w = Math.max(1, box.w - (inset[1] + inset[3]) * k);
+            box.h = Math.max(1, box.h - (inset[0] + inset[2]) * k);
+        }
         const seconds = clamp(Number(options.seconds) || 4, 1.5, 15);
         const number = Number(parts && parts.number) || 0;
         const who = (parts && parts.name) || 'Someone';
@@ -2954,7 +2968,7 @@
         card.style.top = box.y + 'px';
         card.style.width = box.w + 'px';
         card.style.height = box.h + 'px';
-        card.style.borderRadius = target ? getComputedStyle(target).borderRadius : '16px';
+        card.style.borderRadius = options.radius || (target ? getComputedStyle(target).borderRadius : '16px');
         card.style.setProperty('--qfx-hold', seconds + 's');
 
         // Side by side on a wide widget, stacked on a tall one.
@@ -3004,6 +3018,7 @@
         const end = () => {
             if (over) return;
             over = true;
+            early.delete(remove);
             // stop() may have cleared the count already.
             takeovers = Math.max(0, takeovers - 1);
             unhush();
@@ -3032,6 +3047,7 @@
             end();
         };
 
+        early.add(remove);
         return { origin: num, done, element: card, remove };
     }
 
@@ -3327,6 +3343,7 @@
     /** Clears every effect and milestone off every host, mid-flight. Ambience stays. */
     function stop() {
         for (const token of [...running]) token.stop();
+        for (const remove of [...early]) remove();
         for (const element of document.querySelectorAll('.qfx-take')) {
             const layer = element.parentElement;
             element.remove();
