@@ -61,7 +61,7 @@ const CLICK_PATHS = [
     icon: 'i-simple-icons-apple',
     dialog: 'Apple could not verify "Queueify"',
     steps: ['Done', 'System Settings', 'Privacy & Security', 'Open Anyway'],
-    after: 'Then double-click Queueify again.',
+    after: 'Then double-click queueify again.',
   },
 ]
 const noRelease = computed(() => release.value === null)
@@ -77,13 +77,13 @@ const releasesUrl = `https://github.com/${REPO}/releases/latest`
 const STEPS: Record<PlatformId, string[]> = {
   'windows': [
     'Open Queueify-Setup.exe and click through. It installs for you only, so it never asks for an admin password',
-    'Queueify starts at the end, and the setup page opens in your browser',
-    'Next time, open Queueify from the Start menu or the desktop shortcut',
+    'queueify starts at the end, and the setup page opens in your browser',
+    'Next time, open queueify from the Start menu or the desktop shortcut',
   ],
   'mac-arm64': [
-    'Open the zip. A Queueify folder appears next to it - move it wherever you like, such as Documents',
-    'Open the folder and double-click Queueify. A Terminal window opens, then the setup page in your browser',
-    'Keep the Terminal window open while you stream. Closing it stops Queueify',
+    'Open the zip. A queueify folder appears next to it - move it wherever you like, such as Documents',
+    'Open the folder and double-click queueify. A Terminal window opens, then the setup page in your browser',
+    'Keep the Terminal window open while you stream. Closing it stops queueify',
   ],
   'mac-x64': [],
   'linux': [
@@ -246,7 +246,7 @@ STEPS['mac-x64'] = STEPS['mac-arm64']
         <span class="qf-tile"><UIcon name="i-lucide-folder-heart" class="size-5" /></span>
         <h3 class="qf-dl-fact-title">Your data</h3>
         <p class="qf-dl-p">
-          Logins, settings, themes, and stats live in the <code>data</code> folder inside Queueify.
+          Logins, settings, themes, and stats live in the <code>data</code> folder inside queueify.
           Updates never touch it, and a copy is kept from before each one. To move computers, copy
           that folder.
         </p>

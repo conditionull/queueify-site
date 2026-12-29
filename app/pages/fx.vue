@@ -28,7 +28,7 @@ useSeoMeta({
 
 useHead({
   meta: [{ name: 'theme-color', content: '#0b0d10' }],
-  // The recaps' face, so the page a viewer lands on looks like the rest of Queueify.
+  // The recaps' face, so the page a viewer lands on looks like the rest of queueify.
   link: [
     { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
     { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },

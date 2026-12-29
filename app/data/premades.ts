@@ -1,4 +1,4 @@
-// The 18 premades, with the names, sizes, and descriptions Queueify gives them.
+// The 18 premades, with the names, sizes, and descriptions queueify gives them.
 // Their pictures are the home page's.
 export type PremadeShape = 'Banner' | 'Panel' | 'Portrait'
 export interface Premade { id: string, name: string, shape: PremadeShape, size: string, about: string }
