@@ -175,7 +175,7 @@
 .hm-themes .hm-split { margin-bottom: 40px; }
 .hm-shelf { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); mask-image: linear-gradient(90deg, transparent, #000 16%, #000 84%, transparent); }
 .hm .hm-shelf:focus-visible { outline-offset: -3px; }
-.hm-shelf ul { display: flex; width: max-content; animation: hm-drift 85s linear infinite; }
+.hm-shelf ul { display: flex; width: max-content; animation: hm-drift 94s linear infinite; }
 .hm-shelf.back ul { animation-direction: reverse; }
 .hm-shelf li { margin-right: 58px; padding-block: 10px 26px; text-align: center; font-size: 17px; }
 .hm-shelf li span { display: flex; align-items: center; justify-content: center; height: 236px; margin-bottom: 12px; }

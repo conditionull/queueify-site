@@ -449,6 +449,28 @@ export const SONG_CHANGE_RULES: Record<string, string> = {
 .widget.song-in .canvas { animation: qf-art-in .42s linear both; }
 .widget.song-in .title-wrapper { animation: qf-text-in .42s linear .05s both; }
 .widget.song-in .artist-wrapper { animation: qf-text-in .42s linear .1s both; }`,
+  'write': `/* Changing songs: write */
+
+.widget { transition: opacity .4s ease, transform .4s ease, --album-vibrant .5s ease, --album-dark .5s ease, --album-light .5s ease, --album-muted .5s ease; }
+
+.widget.dir-prev { --qf-dir: -1; }
+
+@keyframes qf-art-out { to { opacity: 0; } }
+@keyframes qf-art-in { from { opacity: 0; } }
+@keyframes qf-text-out { to { opacity: 0; } }
+@keyframes qf-text-in { 0% { clip-path: polygon(-16px -30%, calc(0% - 16px) -30%, calc(0% - 16px) 130%, -16px 130%); } 6.1% { clip-path: polygon(-16px -30%, calc(0% - 16px) -30%, calc(12.7% - 12px) 130%, -16px 130%); } 12.3% { clip-path: polygon(-16px -30%, calc(25.3% - 8px) -30%, calc(12.7% - 12px) 130%, -16px 130%); } 18.4% { clip-path: polygon(-16px -30%, calc(25.3% - 8px) -30%, calc(26% - 8px) 130%, -16px 130%); } 24.5% { clip-path: polygon(-16px -30%, calc(38.7% - 4px) -30%, calc(26% - 8px) 130%, -16px 130%); } 30.7% { clip-path: polygon(-16px -30%, calc(38.7% - 4px) -30%, calc(39.3% - 3px) 130%, -16px 130%); } 36.8% { clip-path: polygon(-16px -30%, calc(52% + 1px) -30%, calc(39.3% - 3px) 130%, -16px 130%); } 50.9% { clip-path: polygon(-16px -30%, calc(52% + 1px) -30%, calc(52.7% + 1px) 130%, -16px 130%); } 57.1% { clip-path: polygon(-16px -30%, calc(65.3% + 5px) -30%, calc(52.7% + 1px) 130%, -16px 130%); } 63.2% { clip-path: polygon(-16px -30%, calc(65.3% + 5px) -30%, calc(66% + 5px) 130%, -16px 130%); } 69.3% { clip-path: polygon(-16px -30%, calc(78.7% + 9px) -30%, calc(66% + 5px) 130%, -16px 130%); } 75.5% { clip-path: polygon(-16px -30%, calc(78.7% + 9px) -30%, calc(79.3% + 9px) 130%, -16px 130%); } 81.6% { clip-path: polygon(-16px -30%, calc(92% + 13px) -30%, calc(79.3% + 9px) 130%, -16px 130%); } 87.7% { clip-path: polygon(-16px -30%, calc(92% + 13px) -30%, calc(92.7% + 14px) 130%, -16px 130%); } 93.9% { clip-path: polygon(-16px -30%, calc(100% + 16px) -30%, calc(92.7% + 14px) 130%, -16px 130%); } 100% { clip-path: polygon(-16px -30%, calc(100% + 16px) -30%, calc(100% + 16px) 130%, -16px 130%); } }
+
+.widget.song-out .cover,
+.widget.song-out .canvas { animation: qf-art-out .18s cubic-bezier(.4, 0, 1, 1) both; }
+.widget.song-out .title-wrapper { animation: qf-text-out .18s cubic-bezier(.4, 0, 1, 1) .02s both; }
+.widget.song-out .artist-wrapper { animation: qf-text-out .18s cubic-bezier(.4, 0, 1, 1) .04s both; }
+
+.widget.song-in .cover,
+.widget.song-in .canvas { animation: qf-art-in 1.5s cubic-bezier(.3, 0, .3, 1) both; }
+.widget.song-in .title { animation: qf-text-in .85s linear .15s both; }
+.widget.song-in .artist { animation: qf-text-in .7s linear .95s both; }
+
+.widget { --qf-out-ms: 240; --qf-in-ms: 2450; }`,
   'island': `/* Changing songs: island */
 
 

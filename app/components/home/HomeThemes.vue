@@ -38,9 +38,9 @@ const leave = (event: Event) => { if (!(event.currentTarget as HTMLElement).matc
     <div class="hm-in hm-split">
       <h2>Or start from one of these</h2>
       <p>
-        18 premade themes to change however you like. Three of them are built in, so there’s always one that works:
+        20 premade themes to change however you like. Three of them are built in, so there’s always one that works:
         <span class="hm-nb">!theme default</span>, <span class="hm-nb">!theme minimal</span>, and
-        <span class="hm-nb">!theme swag</span>. <NuxtLink to="/themes/premade-themes">See all 18</NuxtLink>
+        <span class="hm-nb">!theme swag</span>. <NuxtLink to="/themes/premade-themes">See all 20</NuxtLink>
       </p>
     </div>
     <div

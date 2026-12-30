@@ -1,10 +1,10 @@
 <script setup lang="ts">
 const STEPS = [
-  ['Start with a blank canvas', 'Or with any of the 18 premades. Pick its size, shape, and color.'],
+  ['Start with a blank canvas', 'Or with any of the 20 premades. Pick its size, shape, and color.'],
   ['Put the song on it', 'The cover, title, artist, and a progress bar. Drag each one, and it snaps into line.'],
   ['Let the album pick the colors', 'Then they change with every song.'],
   ['Break out of the box', 'Round the cover, put a card behind it, and let it hang off the edge.'],
-  ['Choose the type', '64 fonts, and your own words for what’s playing and who asked.'],
+  ['Choose the type', '66 fonts, and your own words for what’s playing and who asked.'],
   ['Put it on stream', 'Save it, and it’s in OBS right away. Nothing to restart.'],
 ]
 const step = ref(0)

@@ -32,16 +32,16 @@ export interface HomeTheme { id: string, label: string, w: number, h: number }
 const theme = (id: string, label: string, w: number, h: number): HomeTheme => ({ id, label, w, h })
 export const homeImage = (name: string) => `${IMG}/${name}.webp`
 
-// The 18 premades, as two rows. The sizes are the pictures' own.
+// The 20 premades, as two rows. The sizes are the pictures' own.
 export const HOME_THEMES: HomeTheme[][] = [
   [
-    theme('vinyl', 'Vinyl', 1080, 408), theme('blocky', 'Blocky', 1100, 344), theme('stacked', 'Stacked', 600, 800),
-    theme('cyberpunk', 'Cyberpunk', 1100, 211), theme('frostbite', 'Frostbite', 1100, 746), theme('minimal', 'Minimal', 828, 80),
-    theme('grimoire', 'Grimoire', 1100, 388), theme('snapshot', 'Snapshot', 600, 736), theme('pocket', 'Pocket', 1100, 427),
+    theme('vinyl', 'Vinyl', 1080, 408), theme('blocky', 'Blocky', 1100, 461), theme('stacked', 'Stacked', 600, 800),
+    theme('cyberpunk', 'Cyberpunk', 1100, 211), theme('lollipop', 'Lollipop', 912, 248), theme('frostbite', 'Frostbite', 1100, 746), theme('minimal', 'Minimal', 828, 80),
+    theme('encore', 'Encore', 1100, 362), theme('grimoire', 'Grimoire', 1100, 477), theme('snapshot', 'Snapshot', 600, 736), theme('pocket', 'Pocket', 1100, 427),
   ],
   [
-    theme('aurora', 'Aurora', 1100, 362), theme('detached', 'Detached', 606, 842), theme('arcade', 'Arcade', 1100, 516),
-    theme('default', 'Default', 1100, 259), theme('dynamic-island', 'Dynamic Island', 840, 316), theme('broadcast', 'Broadcast', 1100, 220),
+    theme('aurora', 'Aurora', 1100, 362), theme('peek', 'Peek', 880, 284), theme('detached', 'Detached', 606, 842),
+    theme('sticker', 'Sticker', 1100, 381), theme('default', 'Default', 1100, 259), theme('dynamic-island', 'Dynamic Island', 840, 316),
     theme('pixel-quest', 'Pixel Quest', 1100, 454), theme('swag', 'Swag', 1100, 267), theme('detached-wide', 'Detached Wide', 1100, 355),
   ],
 ]

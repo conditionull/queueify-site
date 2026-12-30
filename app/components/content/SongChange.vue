@@ -7,11 +7,11 @@ import { SONG_CHANGE_RULES, SONG_CHANGE_WIDGET } from '~/data/song-changes'
 // its stylesheet and the docs' cannot touch each other.
 const SONGS_HERE = HOME_SONGS.slice(0, 4)
 const CHANGES = [
-  { label: 'Art and text', ids: ['slide', 'fade', 'flip', 'pop', 'wipe', 'glitch'] },
+  { label: 'Art and text', ids: ['slide', 'fade', 'flip', 'pop', 'wipe', 'glitch', 'write'] },
   { label: 'Island', ids: ['island', 'island-bloom', 'island-bounce', 'island-slide'] },
 ]
 const NAMES: Record<string, string> = {
-  'slide': 'Slide', 'fade': 'Fade', 'flip': 'Flip', 'pop': 'Pop', 'wipe': 'Wipe', 'glitch': 'Glitch',
+  'slide': 'Slide', 'fade': 'Fade', 'flip': 'Flip', 'pop': 'Pop', 'wipe': 'Wipe', 'glitch': 'Glitch', 'write': 'Written by hand',
   // As under Island in the editor
   'island': 'Squeeze', 'island-bloom': 'Bloom', 'island-bounce': 'Bounce', 'island-slide': 'Slide',
 }
